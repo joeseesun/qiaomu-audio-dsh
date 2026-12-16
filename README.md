@@ -1,5 +1,7 @@
 # 乔木语音 · DeepSeek Harness
 
+> v0.1.11 支持 DeepSeek Harness 0.3.0-rc.3。[验证范围与恢复](docs/DSH-0.3.0-RC3.md)。
+
 > v0.1.8：DeepSeek Harness **0.2.2-rc.3** 兼容更新。[本次验证范围](docs/DSH-0.2.2-RC3.md)。
 
 [English](README.en.md) · [功能与验收记录](docs/ADAPTATION.md) · [本机模型安装](docs/local-runtime.md)
