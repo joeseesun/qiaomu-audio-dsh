@@ -26222,14 +26222,14 @@ function createSharedAudioService(api, { openPanel } = {}) {
 // package.json
 var package_default = {
   name: "qiaomu-audio-dsh",
-  version: "0.1.13",
+  version: "0.1.14",
   private: true,
   type: "module",
   description: "Qiaomu Audio for DeepSeek Harness",
   license: "GPL-3.0-only",
   engines: {
-    node: ">=22",
-    dsh: "0.2.1-rc.3 || 0.2.1-rc.4 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5 || 0.3.0-rc.2 || 0.3.0-rc.3 || 0.3.0-rc.4 || 0.3.0-rc.5"
+    node: "^24.22.3 || >=26.13.1",
+    dsh: "0.4.0-rc.1"
   },
   exports: {
     ".": "./index.js",
@@ -26279,8 +26279,8 @@ var package_default = {
     ws: "8.22.0"
   },
   peerDependencies: {
-    "@deepseek-ai/cordis": "~4.0.5 || 4.1.0 || ~4.2.0",
-    "@deepseek-ai/dsh-typert-protocol": "0.2.1-rc.3 || 0.2.1-rc.4 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5 || 0.3.0-rc.2 || 0.3.0-rc.3 || 0.3.0-rc.4 || 0.3.0-rc.5"
+    "@deepseek-ai/cordis": "4.3.0",
+    "@deepseek-ai/dsh-typert-protocol": "0.4.0-rc.1"
   },
   peerDependenciesMeta: {
     "@deepseek-ai/cordis": {
@@ -71287,7 +71287,7 @@ function apply3(ctx) {
   });
   ctx.remote.$mount({ package: NAME, descriptors }).then(() => {
     if (disposed) return;
-    ctx.inject(["remote." + SERVICE], (ready) => {
+    ctx.inject(["remote:" + SERVICE], (ready) => {
       api = remoteApi(ready.remote[SERVICE], methods);
       shared = createSharedAudioService(api, { openPanel: () => layout?.selectPanel(ID) });
       const unprovide = ready.provide("qiaomuAudio", shared);
