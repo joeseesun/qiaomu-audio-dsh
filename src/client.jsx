@@ -69,7 +69,7 @@ export function apply(ctx) {
     .$mount({ package: NAME, descriptors })
     .then(() => {
       if (disposed) return;
-      ctx.inject(["remote." + SERVICE], (ready) => {
+      ctx.inject(["remote:" + SERVICE], (ready) => {
         api = remoteApi(ready.remote[SERVICE], methods);
         shared=createSharedAudioService(api,{openPanel:()=>layout?.selectPanel(ID)});
         const unprovide=ready.provide("qiaomuAudio",shared);
