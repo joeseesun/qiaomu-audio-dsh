@@ -26222,14 +26222,14 @@ function createSharedAudioService(api, { openPanel } = {}) {
 // package.json
 var package_default = {
   name: "qiaomu-audio-dsh",
-  version: "0.1.14",
+  version: "0.1.15",
   private: true,
   type: "module",
   description: "Qiaomu Audio for DeepSeek Harness",
   license: "GPL-3.0-only",
   engines: {
     node: "^24.22.3 || >=26.13.1",
-    dsh: "0.4.0-rc.1"
+    dsh: "0.4.0-rc.1 || 0.4.0-rc.2"
   },
   exports: {
     ".": "./index.js",
@@ -26280,7 +26280,7 @@ var package_default = {
   },
   peerDependencies: {
     "@deepseek-ai/cordis": "4.3.0",
-    "@deepseek-ai/dsh-typert-protocol": "0.4.0-rc.1"
+    "@deepseek-ai/dsh-typert-protocol": "0.4.0-rc.1 || 0.4.0-rc.2"
   },
   peerDependenciesMeta: {
     "@deepseek-ai/cordis": {
